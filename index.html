@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>APT OPS AGENCY | AI Automation for Plumbers & Contractors</title>
+  <meta name="description" content="Answer every call, follow up in seconds, and book more jobs—without hiring. AI voice, SMS, CRM + workflows for plumbing, HVAC, electrical & more." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Turn Bottlenecks Into Breakthroughs with AI Automation" />
+  <meta property="og:description" content="24/7 AI call answering + instant follow-up that turns leads into booked jobs. Built for home service businesses." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://aptopsagency.com/" />
+
+  <!-- Basic SEO -->
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://aptopsagency.com/" />
+
+  <!-- Schema: Organization + FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"APT OPS AGENCY",
+    "url":"https://aptopsagency.com/",
+    "email":"hello@aptopsagency.com",
+    "slogan":"Turn Bottlenecks Into Breakthroughs with AI Automation",
+    "sameAs":[]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"How does an AI receptionist work for a plumbing company?",
+        "acceptedAnswer":{"@type":"Answer","text":"It answers calls 24/7, captures the caller’s details and job type, and either books the appointment or routes urgent calls to your on-call tech. If it can’t answer, it escalates so you never lose the lead."}
+      },
+      {
+        "@type":"Question",
+        "name":"Can you text back missed calls automatically?",
+        "acceptedAnswer":{"@type":"Answer","text":"Yes. When you miss a call, the system sends an instant SMS like “Sorry we missed you—want to book now?” and can follow up until the job is scheduled or the lead says no."}
+      },
+      {
+        "@type":"Question",
+        "name":"Do I need to replace my current phone system or CRM?",
+        "acceptedAnswer":{"@type":"Answer","text":"Usually no. We integrate with what you already use (or provide a simple CRM if you don’t have one), so you keep your number and your workflows get cleaner, not more complicated."}
+      },
+      {
+        "@type":"Question",
+        "name":"What happens if the AI can’t answer a question?",
+        "acceptedAnswer":{"@type":"Answer","text":"It collects the essentials (name, issue, address, urgency) and escalates to your team via call, text, or app notification—so the customer still gets handled fast."}
+      },
+      {
+        "@type":"Question",
+        "name":"How fast can we launch?",
+        "acceptedAnswer":{"@type":"Answer","text":"Most businesses can go live with the first “catch every lead” workflow (answering + missed-call text-back + booking) in days, then we add deeper automations over the next couple weeks."}
+      },
+      {
+        "@type":"Question",
+        "name":"Is customer data secure?",
+        "acceptedAnswer":{"@type":"Answer","text":"We use reputable tools with role-based access, audit logs where available, and least-privilege configurations. You stay in control of your data and access."}
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* === APT OPS color system (from Aptops.html) === */
+    :root{
+      --bg:#0b1020;
+      --card:#0f1733;
+      --text:#e9ecf5;
+      --muted:#b9c0d9;
+      --line:rgba(255,255,255,.08);
+      --accent:#7c5cff;   /* purple */
+      --accent2:#22c55e;  /* green */
+      --warning:#fbbf24;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 16px;
+      --max: 1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 700px at 10% 0%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(1000px 600px at 90% 10%, rgba(34,197,94,.18), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+      line-height:1.55;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(1.2) blur(10px);
+      background:rgba(11,16,32,.65);
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      text-decoration:none;
+      font-weight:800;
+      letter-spacing:.4px;
+    }
+    .logo{
+      width:34px;
+  height:34px;
+  border-radius:10px;
+  object-fit:contain;
+  display:block;
+    }
+    .navlinks{
+      display:flex; gap:14px; flex-wrap:wrap;
+      align-items:center;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+    }
+    .navlinks a{ text-decoration:none; padding:8px 10px; border-radius:12px; }
+    .navlinks a:hover{ background:rgba(255,255,255,.06); color:var(--text); }
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      border-radius: 14px;
+      padding:12px 16px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      text-decoration:none;
+      font-weight:800;
+      box-shadow: none;
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+      cursor:pointer;
+    }
+    .btn:hover{ transform: translateY(-1px); background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.18); }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--accent), #5b44ff);
+      border-color: rgba(124,92,255,.45);
+      box-shadow: 0 14px 30px rgba(124,92,255,.25);
+    }
+    .btn.primary:hover{ background: linear-gradient(135deg, #8b74ff, var(--accent)); }
+    .btn.ghost{
+      background: transparent;
+      border-color: rgba(255,255,255,.14);
+    }
+    .btn.small{ padding:10px 12px; font-size:14px; border-radius:12px; }
+
+    .hero{
+      padding:48px 0 22px;
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .navlinks{ display:none; }
+    }
+
+    .kicker{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:8px 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      color:var(--muted);
+      font-weight:700;
+      font-size:13px;
+    }
+    .pill{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--accent2);
+      box-shadow: 0 0 0 6px rgba(34,197,94,.12);
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(30px, 3.2vw, 46px);
+      line-height:1.1;
+      letter-spacing:-.6px;
+    }
+    .sub{
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 60ch;
+    }
+    .bullets{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:10px;
+      margin:18px 0 18px;
+    }
+    @media (max-width: 520px){
+      .bullets{ grid-template-columns: 1fr; }
+    }
+    .bullet{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:12px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.04);
+      border:1px solid var(--line);
+    }
+    .icon{
+      width:28px; height:28px; border-radius:10px;
+      display:grid; place-items:center;
+      background: rgba(124,92,255,.15);
+      border:1px solid rgba(124,92,255,.25);
+      flex:0 0 auto;
+    }
+    .bullet b{ display:block; }
+    .bullet span{ color:var(--muted); font-size:14px; display:block; margin-top:2px; }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero-card{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      min-height: 100%;
+    }
+    .mini{
+      color:var(--muted);
+      font-size:13px;
+      margin:0;
+    }
+    .form{
+      display:grid;
+      gap:10px;
+      margin-top:6px;
+    }
+    .in{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(11,16,32,.55);
+      color:var(--text);
+      outline:none;
+    }
+    .in::placeholder{ color: rgba(185,192,217,.7); }
+    .fineprint{
+      color: rgba(185,192,217,.8);
+      font-size:12px;
+      margin:0;
+    }
+
+    .trust{
+      padding:16px 0 6px;
+    }
+    .trust-grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:10px;
+    }
+    @media (max-width: 920px){
+      .trust-grid{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+    }
+    .trust-item{
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-weight:700;
+      font-size:14px;
+    }
+
+    section{ padding:30px 0; }
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:18px;
+      margin-bottom: 14px;
+    }
+    h2{ margin:0; font-size: 26px; letter-spacing:-.3px; }
+    .lead{ color:var(--muted); margin:0; max-width: 72ch; }
+    .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+    @media (max-width: 920px){ .grid2{ grid-template-columns: 1fr; } }
+    .box{ padding:16px; border-radius: 16px; border:1px solid var(--line); background: rgba(255,255,255,.03); }
+    .box h3{ margin:0 0 8px; font-size:16px; }
+    .list{ margin:0; padding-left:18px; color:var(--muted); }
+    .list li{ margin:6px 0; }
+    .cta-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+
+    .steps{ display:grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap:14px; }
+    @media (max-width: 920px){ .steps{ grid-template-columns: 1fr; } }
+    .step{
+      padding:16px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .num{
+      width:34px; height:34px; border-radius: 12px;
+      display:grid; place-items:center;
+      background: rgba(34,197,94,.12);
+      border:1px solid rgba(34,197,94,.25);
+      color: var(--text);
+      font-weight:900;
+      margin-bottom:10px;
+    }
+
+    .results{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:10px;
+    }
+    @media (max-width: 920px){ .results{ grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    .stat{
+      padding:14px;
+      border-radius: 16px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+    }
+    .stat b{ font-size: 20px; }
+    .stat span{ color:var(--muted); display:block; margin-top:4px; }
+
+    .faq details{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      padding:14px 14px;
+    }
+    .faq details + details{ margin-top:10px; }
+    .faq summary{
+      cursor:pointer;
+      font-weight:800;
+      list-style:none;
+      outline:none;
+    }
+    .faq summary::-webkit-details-marker{ display:none; }
+    .faq p{ color:var(--muted); margin:10px 0 0; }
+
+    .final-cta{
+      padding:26px 0 40px;
+    }
+    .final-card{
+      padding:18px;
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:14px;
+      align-items:center;
+    }
+    @media (max-width: 920px){ .final-card{ grid-template-columns: 1fr; } }
+
+    footer{
+      padding:26px 0 40px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+    }
+
+    /* Mobile sticky CTA */
+    .sticky-cta{
+      position:fixed;
+      left:0; right:0; bottom:0;
+      padding:10px 12px;
+      background: rgba(11,16,32,.75);
+      backdrop-filter: blur(12px);
+      border-top:1px solid var(--line);
+      display:none;
+      z-index:60;
+    }
+    .sticky-cta .row{ display:flex; gap:10px; }
+    .sticky-cta .row a{ flex:1; }
+    @media (max-width: 720px){
+      .sticky-cta{ display:block; }
+      body{ padding-bottom: 74px; }
+    .footer-links{
+     margin-top:12px;
+     font-size:14px;
+    opacity:.85;
+    }
+
+.footer-links a{
+  color:inherit;
+  text-decoration:none;
+}
+
+.footer-links a:hover{
+  text-decoration:underline;
+}
+
+
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top" aria-label="APT OPS AGENCY Home">
+          <img class="logo-img" src="logo.png" alt="APT OPS AGENCY logo" width="34" height="34">
+
+
+          <span>APT OPS AGENCY</span>
+        </a>
+
+        <nav class="navlinks" aria-label="Primary">
+          <a href="#plumbing">Plumbing</a>
+          <a href="#hvac">HVAC</a>
+          <a href="#electrical">Electrical</a>
+          <a href="#landscaping">Landscaping</a>
+          <a href="#general-contractors">General Contractors</a>
+          <a href="#how-it-works">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <a class="btn primary small" href="#audit">Book Free Audit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker"><span class="pill"></span> AI Automation for Home Service Businesses</div>
+            <h1>Turn Bottlenecks Into Breakthroughs with AI Automation</h1>
+            <p class="sub">We build AI voice + SMS + CRM automations that capture missed calls, follow up instantly, and keep your schedule full. Think of it like adding a "perfect receptionist + sales coordinator" that never sleeps. We help businesses book more jobs — without hiring more staff.</p>
+
+            <div class="bullets" aria-label="Key outcomes">
+              <div class="bullet">
+                <div class="icon" aria-hidden="true">☎</div>
+                <div><b>24/7 call answering</b><span>Capture every lead—after hours included.</span></div>
+              </div>
+              <div class="bullet">
+                <div class="icon" aria-hidden="true">⚡</div>
+                <div><b>Instant follow-up</b><span>Text-back + call-back in seconds.</span></div>
+              </div>
+              <div class="bullet">
+                <div class="icon" aria-hidden="true">📅</div>
+                <div><b>Scheduling + reminders</b><span>Fewer no-shows, more booked jobs.</span></div>
+              </div>
+              <div class="bullet">
+                <div class="icon" aria-hidden="true">✅</div>
+                <div><b>Cleaner operations</b><span>CRM + workflows that your team actually uses.</span></div>
+              </div>
+            </div>
+
+            <div class="cta-row">
+              <a class="btn primary" href="#audit">Get a Free Automation Audit (15 Minutes)</a>
+              <a class="btn ghost" href="#how-it-works">See How It Works</a>
+            </div>
+
+            <p class="fineprint">Serving home service businesses nationwide. Based in the Washington, DC area.</p>
+          </div>
+
+          <!-- Right card -->
+          <aside class="card hero-card" id="audit" aria-label="Book your audit">
+            <p class="mini"><b>Book Your Free Automation Audit</b><br/>15 minutes. No fluff. You’ll leave with a clear plan to capture more jobs.</p>
+
+            <!-- Replace with your embed (Calendly/GHL). Keeping simple so the page stays fast. -->
+            <div class="box" style="margin-top:2px;">
+              <b>Calendar Embed Placeholder</b>
+              <p class="mini">Drop your Calendly or GoHighLevel calendar embed here.</p>
+            </div>
+
+            <form class="form" onsubmit="event.preventDefault(); alert('Form placeholder. Connect this to your CRM form or booking flow.');">
+              <input class="in" name="name" placeholder="Full name" autocomplete="name" required />
+              <input class="in" name="phone" placeholder="Phone number" autocomplete="tel" required />
+              <input class="in" name="business" placeholder="Business name" autocomplete="organization" />
+              <button class="btn primary" type="submit">Request My Audit</button>
+              <p class="fineprint">Prefer email? <a href="mailto:hello@aptopsagency.com">hello@aptopsagency.com</a></p>
+            </form>
+          </aside>
+        </div>
+
+        <!-- Trust signals -->
+        <div class="trust">
+          <div class="trust-grid" aria-label="Trust signals">
+            <div class="trust-item">Capture every call — even after hours</div>
+            <div class="trust-item">Book more jobs without more staff</div>
+            <div class="trust-item">Turn missed opportunities into revenue</div>
+            <div class="trust-item">Secure, reliable, contractor-ready systems</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PLUMBING -->
+    <section id="plumbing">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Plumbing AI Automation</h2>
+            <p class="lead"><b>Stop losing emergency calls. Start booking more jobs.</b> Plumbing is urgency-driven. When customers can’t reach you, they move on. We turn missed calls into booked jobs automatically.</p>
+          </div>
+          <a class="btn primary small" href="#audit">Book Your Free Plumbing Automation Audit</a>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h3>Common bottlenecks</h3>
+            <ul class="list">
+              <li>Missed emergency calls</li>
+              <li>Slow callbacks</li>
+              <li>Missed website leads</li>
+              <li>No follow-up system</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Automations we implement</h3>
+            <ul class="list">
+              <li>AI receptionist (24/7)</li>
+              <li>Instant SMS + call-back</li>
+              <li>Job tracking CRM pipeline</li>
+              <li>Review requests after completed jobs</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="box" style="margin-top:14px;">
+          <h3>Example workflow (what “automation” looks like)</h3>
+          <p class="mini"><b>Missed call → instant text-back → AI calls back → books appointment → creates CRM deal → sends confirmation + reminders</b></p>
+          <p class="mini">This is the fastest way to stop lead leakage without hiring an extra dispatcher.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HVAC -->
+    <section id="hvac">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>HVAC AI Automation</h2>
+            <p class="lead"><b>Never miss another service call — even after hours.</b> Handle peak-season demand with faster response times and automated follow-ups.</p>
+          </div>
+          <a class="btn primary small" href="#audit">Get Your HVAC Automation Audit</a>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h3>Automation includes</h3>
+            <ul class="list">
+              <li>Emergency call handling</li>
+              <li>Smart scheduling + reminders</li>
+              <li>Quote follow-ups</li>
+              <li>Seasonal maintenance campaigns</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Why it pays off</h3>
+            <ul class="list">
+              <li>Convert more hot leads during heat waves / cold snaps</li>
+              <li>Reduce wasted time on manual callbacks</li>
+              <li>Keep your install calendar full with reactivation</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ELECTRICAL -->
+    <section id="electrical">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Electrical AI Automation</h2>
+            <p class="lead"><b>Turn high-intent calls into scheduled jobs.</b> Capture leads, follow up on estimates, and keep customers moving toward “yes.”</p>
+          </div>
+          <a class="btn small" href="#how-it-works">See How Electrical Automation Works</a>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h3>Automation includes</h3>
+            <ul class="list">
+              <li>Call routing + lead capture</li>
+              <li>Estimate follow-ups</li>
+              <li>Job tracking + reminders</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Good fit for</h3>
+            <ul class="list">
+              <li>Panel upgrades</li>
+              <li>EV chargers</li>
+              <li>Service calls</li>
+              <li>Commercial bid follow-up</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LANDSCAPING -->
+    <section id="landscaping">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Landscaping AI Automation</h2>
+            <p class="lead"><b>Fill your schedule without chasing leads.</b> Make quote requests smoother and keep seasonal work on autopilot.</p>
+          </div>
+          <a class="btn primary small" href="#audit">Get a Landscaping Automation Plan</a>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h3>Automation includes</h3>
+            <ul class="list">
+              <li>Quote request intake + fast responses</li>
+              <li>Seasonal reminders and reactivation</li>
+              <li>Review automation</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Why it pays off</h3>
+            <ul class="list">
+              <li>More recurring maintenance customers</li>
+              <li>Less admin time scheduling and confirming</li>
+              <li>More 5-star reviews (and more inbound calls)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GENERAL CONTRACTORS -->
+    <section id="general-contractors">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Automation for General Contractors</h2>
+            <p class="lead"><b>Focus on building — not admin work.</b> Centralize lead intake, keep clients updated, and reduce back-and-forth.</p>
+          </div>
+          <a class="btn small" href="#audit">See How Automation Fits Your Business</a>
+        </div>
+
+        <div class="grid2">
+          <div class="box">
+            <h3>Automation includes</h3>
+            <ul class="list">
+              <li>Centralized lead intake and qualification</li>
+              <li>Project communication workflows</li>
+              <li>Client follow-ups + reminders</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Ideal for</h3>
+            <ul class="list">
+              <li>Remodeling and renovations</li>
+              <li>Small commercial projects</li>
+              <li>Subcontractor coordination</li>
+              <li>Bid/estimate follow-up</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>How It Works</h2>
+            <p class="lead">Three steps. No chaos. We start with the biggest revenue leaks first (missed calls + slow follow-up), then layer in deeper workflows.</p>
+          </div>
+          <a class="btn primary small" href="#audit">Book Free Audit</a>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <div class="num">1</div>
+            <h3>Audit</h3>
+            <p class="mini">We review your calls, leads, and booking process to find where money is leaking.</p>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <h3>Build</h3>
+            <p class="mini">Implement AI voice, SMS, CRM, and workflows that fit how your team already works.</p>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <h3>Optimize</h3>
+            <p class="mini">Improve conversion and efficiency over time with reporting, tweaks, and new automations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section aria-label="Results">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>Expected Outcomes</h2>
+            <p class="lead">These are typical targets when we fix speed-to-lead, missed calls, and follow-up consistency.</p>
+          </div>
+        </div>
+
+        <div class="results">
+          <div class="stat"><b>3 - 5X</b><span>Faster response times</span></div>
+          <div class="stat"><b>25 - 50%</b><span>Increase in booked jobs</span></div>
+          <div class="stat"><b>95 - 99%</b><span>Fewer missed opportunities</span></div>
+          <div class="stat"><b>25 - 35 Hours</b><span>Saved weekly on admin</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq">
+      <div class="wrap">
+        <div class="section-title">
+          <div>
+            <h2>FAQ</h2>
+            <p class="lead">Straight answers. No buzzwords. Built for Home Service Providers.</p>
+          </div>
+        </div>
+
+        <details>
+          <summary>How does an AI receptionist work for a plumbing company?</summary>
+          <p>It answers calls 24/7, captures the caller’s details and job type, and either books the appointment or routes urgent calls to your on-call tech. If it can’t answer, it escalates so you never lose the lead.</p>
+        </details>
+
+        <details>
+          <summary>Can you text back missed calls automatically?</summary>
+          <p>Yes. When you miss a call, the system sends an instant SMS and can follow up until the job is scheduled or the lead says no.</p>
+        </details>
+
+        <details>
+          <summary>Do I have to replace my phone system or CRM?</summary>
+          <p>Usually no. We integrate with what you already use (or provide a simple CRM if you don’t have one), so you keep your number and your workflows get cleaner, not more complicated.</p>
+        </details>
+
+        <details>
+          <summary>What happens if the AI can’t answer a question?</summary>
+          <p>It collects the essentials (name, issue, address, urgency) and escalates to your team via call, text, or notification—so the customer still gets handled fast.</p>
+        </details>
+
+        <details>
+          <summary>How fast can we launch?</summary>
+          <p>Most businesses can go live with the first “catch every lead” workflow in days, then we add deeper automations over the next couple weeks.</p>
+        </details>
+
+        <details>
+          <summary>Is customer data secure?</summary>
+          <p>We use reputable tools with role-based access, audit logs where available, and least-privilege configurations. You stay in control of your data and access.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="wrap">
+        <div class="card final-card">
+          <div>
+            <h2>Book Your Free Automation Audit</h2>
+            <p class="lead"><b>Turn bottlenecks into breakthroughs — starting today.</b> If you’re missing calls, taking too long to respond, or losing track of leads, we’ll map the quickest path to more booked jobs.</p>
+            <div class="cta-row">
+              <a class="btn primary" href="#audit">Book Your Free 15-Minute Audit</a>
+              <a class="btn ghost" href="mailto:hello@aptopsagency.com">Email Us</a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:space-between;">
+        <div>
+          <b style="color:var(--text);">APT OPS AGENCY</b><br/>
+          <span>Turn Bottlenecks Into Breakthroughs with AI Automation</span>
+        </div>
+        <div class="footer-links">
+          <a href="disclaimer.html">Disclaimer</a>
+          <span>•</span>
+          <a href="terms.html">Terms of Service</a>
+          <span>•</span>
+          <a href="privacy.html">Privacy Policy</a>
+        </div>
+        <div>
+          <a href="mailto:hello@aptopsagency.com">hello@aptopsagency.com</a><br/>
+          <a href="https://aptopsagency.com/">aptopsagency.com</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky CTA -->
+  <div class="sticky-cta" aria-label="Sticky call to action">
+    <div class="wrap">
+      <div class="row">
+        <a class="btn primary" href="#audit">Book Free Audit</a>
+        <a class="btn ghost" href="#how-it-works">How It Works</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
